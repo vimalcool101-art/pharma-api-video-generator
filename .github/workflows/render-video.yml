@@ -1,4 +1,4 @@
-name: Render Pharma API videos
+name: Render cinematic 3D Pharma API reactor videos
 on:
   workflow_dispatch:
   push:
@@ -11,23 +11,37 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Install FFmpeg and fonts
+      - name: Install Blender, FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y blender ffmpeg fonts-dejavu-core
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install render libraries
+      - name: Install narration libraries
         run: |
           python -m pip install --upgrade pip
-          pip install pillow numpy edge-tts
-      - name: Render animated reactor visuals
+          pip install edge-tts
+      - name: Render original SS316L reactor in Blender 3D
         working-directory: episodes/api-reactor-002
-        run: python render.py
+        run: |
+          mkdir -p output/clips output/final
+          blender -b -t 2 --python create_reactor_3d.py
+      - name: Create cinematic scene clips
+        working-directory: episodes/api-reactor-002
+        shell: bash
+        run: |
+          set -e
+          shots=(01_hero 02_drive 03_jacket 04_instrumentation 05_utilities 06_overhead)
+          for i in "${!shots[@]}"; do
+            shot="${shots[$i]}"
+            ffmpeg -y -loop 1 -i "output/3d_${shot}.png" -t 47.5 -vf "zoompan=z='min(zoom+0.00020,1.10)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps=25,drawbox=x=0:y=0:w=iw:h=105:color=0x071321@0.78:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='PHARMA ENGINEERING  /  SS316L API REACTOR':fontcolor=0x54e2d2:fontsize=22:x=58:y=25,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${shot#*_}':fontcolor=white:fontsize=34:x=58:y=55" -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "output/clips/scene_$i.mp4"
+          done
+          printf "file '%s'\n" output/clips/scene_0.mp4 output/clips/scene_1.mp4 output/clips/scene_2.mp4 output/clips/scene_3.mp4 output/clips/scene_4.mp4 output/clips/scene_5.mp4 > output/clips/list.txt
+          ffmpeg -y -f concat -safe 0 -i output/clips/list.txt -c copy output/long_visuals.mp4
       - name: Create Hinglish documentary narration and subtitles
         working-directory: episodes/api-reactor-002
         shell: bash
@@ -52,25 +66,23 @@ jobs:
           Agar aapko pharma API plant engineering, reactor design, P and ID, utility systems aur GMP equipment ke practical educational explainers pasand hain, channel ko subscribe kijiye. Agle episode mein hum reactor ke utility connections aur P and ID symbols ko simple language mein samjhenge. Thank you for watching.
           EOF
           edge-tts --voice hi-IN-MadhurNeural --rate="-3%" --file narration.txt --write-media narration.mp3 --write-subtitles narration.srt
-      - name: Add narration, captions and export YouTube formats
+      - name: Add narration and subtitles, export final videos
         working-directory: episodes/api-reactor-002
         run: |
-          mkdir -p output/final
-          ffmpeg -y -i output/long.mp4 -i narration.mp3 -vf "subtitles=narration.srt:force_style='FontName=DejaVu Sans,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=34'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart output/final/api-reactor-documentary-16x9.mp4
+          ffmpeg -y -i output/long_visuals.mp4 -i narration.mp3 -vf "subtitles=narration.srt:force_style='FontName=DejaVu Sans,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=34'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart output/final/api-reactor-documentary-16x9.mp4
           edge-tts --voice hi-IN-MadhurNeural --rate="+2%" --text "Ek SS316L API reactor ke andar kya hota hai? Vessel, agitator, heating cooling jacket, instrumentation aur GMP safety milkar ek controlled pharmaceutical process system banate hain. Is animated explainer mein dekhiye reactor engineering ke essential parts. Actual plant operation hamesha approved SOP aur validated procedures ke mutabik hota hai." --write-media short-narration.mp3
-          ffmpeg -y -i output/short.mp4 -i short-narration.mp3 -vf "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart output/final/api-reactor-short-vertical.mp4
+          ffmpeg -y -loop 1 -i output/3d_01_hero.png -i short-narration.mp3 -vf "zoompan=z='min(zoom+0.0008,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=720x1280:fps=25,scale=720:1280,setsar=1,subtitles=narration.srt:force_style='FontName=DejaVu Sans,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Alignment=2,MarginV=80'" -map 0:v:0 -map 1:a:0 -t 32 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart output/final/api-reactor-short-vertical.mp4
           ffmpeg -y -i output/final/api-reactor-documentary-16x9.mp4 -frames:v 1 -q:v 2 output/final/api-reactor-thumbnail.jpg
-      - name: Verify final files
+      - name: Verify output files
         working-directory: episodes/api-reactor-002
         run: |
-          for f in output/final/api-reactor-documentary-16x9.mp4 output/final/api-reactor-short-vertical.mp4; do
-            test -s "$f"
-            ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
-          done
+          for f in output/final/api-reactor-documentary-16x9.mp4 output/final/api-reactor-short-vertical.mp4 output/final/api-reactor-thumbnail.jpg; do test -s "$f"; done
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/final/api-reactor-documentary-16x9.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/final/api-reactor-short-vertical.mp4
       - name: Upload rendered videos
         uses: actions/upload-artifact@v4
         with:
-          name: pharma-api-reactor-documentary
+          name: cinematic-3d-pharma-api-reactor
           path: episodes/api-reactor-002/output/final/*
           if-no-files-found: error
           retention-days: 14
