@@ -40,7 +40,7 @@ jobs:
             shot="${shots[$i]}"
             ffmpeg -y -loop 1 -i "output/3d_${shot}.png" -t 47.5 -vf "zoompan=z='min(zoom+0.00020,1.10)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps=25,drawbox=x=0:y=0:w=iw:h=105:color=0x071321@0.78:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='PHARMA ENGINEERING  /  SS316L API REACTOR':fontcolor=0x54e2d2:fontsize=22:x=58:y=25,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${shot#*_}':fontcolor=white:fontsize=34:x=58:y=55" -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "output/clips/scene_$i.mp4"
           done
-          printf "file '%s'\n" output/clips/scene_0.mp4 output/clips/scene_1.mp4 output/clips/scene_2.mp4 output/clips/scene_3.mp4 output/clips/scene_4.mp4 output/clips/scene_5.mp4 > output/clips/list.txt
+          printf "file '%s'\n" scene_0.mp4 scene_1.mp4 scene_2.mp4 scene_3.mp4 scene_4.mp4 scene_5.mp4 > output/clips/list.txt
           ffmpeg -y -f concat -safe 0 -i output/clips/list.txt -c copy output/long_visuals.mp4
       - name: Create Hinglish documentary narration and subtitles
         working-directory: episodes/api-reactor-002
