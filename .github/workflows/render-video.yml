@@ -1,0 +1,72 @@
+name: Render Pharma API videos
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "episodes/api-reactor-002/**"
+      - ".github/workflows/render-video.yml"
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install rendering libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow numpy edge-tts
+
+      - name: Render animation
+        working-directory: episodes/api-reactor-002
+        run: python render.py
+
+      - name: Generate Hindi-English narration
+        working-directory: episodes/api-reactor-002
+        run: |
+          cat > narration.txt <<'EOF'
+          API reactor ke andar kya hota hai? Pharma manufacturing mein reactor sirf ek tank nahi, balki ek controlled process system hai. Iske andar impeller material ko mix karta hai, jabki jacket heating aur cooling ko control karne mein madad karti hai. Temperature, pressure aur agitation jaise parameters ko suitable instruments se monitor kiya jata hai. Har operation approved batch record, validated procedure aur site safety rules ke mutabik hona chahiye. Yaad rakhiye, yahan dikhaye gaye instrument numbers sirf animation ke illustrative values hain, operating instructions nahi. Pharma engineering ko samajhne ke liye channel ko subscribe karein.
+          EOF
+          edge-tts --voice hi-IN-MadhurNeural --rate="+4%" --file narration.txt --write-media narration.mp3
+
+      - name: Add narration and create vertical Short
+        working-directory: episodes/api-reactor-002
+        run: |
+          mkdir -p output/final
+          ffmpeg -y -i output/long.mp4 -i narration.mp3 -filter_complex "[1:a]apad,atrim=0:40,volume=1.25[a]" -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 128k -shortest output/final/api-reactor-long.mp4
+          ffmpeg -y -i output/short.mp4 -i narration.mp3 -filter_complex "[1:a]atrim=0:20,volume=1.25[a]" -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 128k -shortest output/final/short-landscape.mp4
+          ffmpeg -y -i output/final/short-landscape.mp4 -vf "scale=-2:1280,crop=720:1280" -c:v libx264 -preset veryfast -crf 27 -c:a copy -movflags +faststart output/final/api-reactor-short-vertical.mp4
+          ffmpeg -y -i output/final/api-reactor-long.mp4 -frames:v 1 -q:v 2 output/final/thumbnail.jpg
+
+      - name: Verify outputs
+        working-directory: episodes/api-reactor-002
+        run: |
+          for f in output/final/api-reactor-long.mp4 output/final/api-reactor-short-vertical.mp4; do
+            test -s "$f"
+            ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
+          done
+
+      - name: Upload finished videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: pharma-api-reactor-videos
+          path: episodes/api-reactor-002/output/final/*
+          if-no-files-found: error
+          retention-days: 14
