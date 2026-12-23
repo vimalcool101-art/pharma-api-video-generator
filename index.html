@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharma Video Studio — Free Creator</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101e30;--line:#263b55;--cyan:#38d5d0;--muted:#a9bbcf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#15314a 0,#08111f 42%);color:#edf6ff;font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{padding:26px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
+h1{font-size:clamp(23px,4vw,34px);margin:0}h1 span{color:var(--cyan)}.tag{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:390px 1fr;gap:20px}
+.panel{background:#101e30eF;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0004}
+h2{font-size:17px;margin:0 0 14px}.field{margin:13px 0}label{display:block;font-size:13px;color:#c6d6e8;margin-bottom:6px}
+input,textarea,select{width:100%;background:#091625;color:#f2f7ff;border:1px solid #34506d;border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:105px;resize:vertical}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--cyan);color:#06202a}
+button.secondary{background:#203951;color:#e9f6ff;border:1px solid #36516d}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.preview{display:flex;flex-direction:column;gap:14px}
+.stage{width:min(100%,420px);aspect-ratio:9/16;margin:auto;background:#020a13;border:1px solid #34506d;border-radius:18px;overflow:hidden;position:relative;display:grid;place-items:center}
+canvas{width:100%;height:100%;display:block}.hint{color:var(--muted);font-size:13px}
+.stat{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.scene{padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0b1929}
+footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.stage{width:min(100%,340px)}}
+</style></head>
+<body>
+<header><div><h1>PHARMA <span>VIDEO STUDIO</span></h1><div class="tag">Free browser-based creator · No paid API · No login</div></div><div class="tag">9:16 Shorts · 1080 × 1920</div></header>
+<main>
+<section class="panel">
+<h2>1. Build your video</h2>
+<div class="field"><label for="topic">Video topic</label><input id="topic" value="How an API reactor works"></div>
+<div class="field"><label for="lang">Language</label><select id="lang"><option>Hinglish (Hindi + English)</option><option>Hindi</option><option>English</option></select></div>
+<div class="field"><label for="hook">Opening hook</label><input id="hook" value="Ever wondered how medicines are manufactured?"></div>
+<div class="field"><label for="script">Voiceover script / narration</label><textarea id="script">Aaj hum samjhenge API reactor ka basic role. Reactor ek controlled vessel hota hai jahan chemical reaction ko temperature, agitation aur process parameters ke through monitor kiya jata hai. GMP manufacturing mein documentation, safety controls aur validated procedures bahut important hote hain. Follow for more pharma manufacturing explainers!</textarea></div>
+<div class="field"><label for="voice">Voice file (optional — upload your recorded narration)</label><input id="voice" type="file" accept="audio/*"></div>
+<div class="field"><label for="duration">Seconds per scene</label><select id="duration"><option value="5">5 seconds</option><option value="7" selected>7 seconds</option><option value="9">9 seconds</option></select></div>
+<div class="actions"><button id="build">Create scenes</button><button class="secondary" id="sample">Load API reactor sample</button></div>
+<p class="hint">Tip: record your narration on your phone and upload it above. The video renderer will combine it with the animated scenes.</p>
+</section>
+<section class="preview">
+<div class="panel"><h2>2. Preview & export</h2><div class="stage"><canvas id="canvas" width="1080" height="1920"></canvas></div>
+<div class="stat"><span id="status">Ready to create</span><span id="timer">00:00</span></div>
+<div class="actions"><button id="previewBtn" class="secondary">Preview</button><button id="exportBtn">Export video</button><button id="stopBtn" class="secondary" disabled>Stop</button></div>
+<p class="hint">Exports WebM video. Add an audio file to include narration. File size depends on duration and browser support; use a short script for a smaller file.</p></div>
+<div class="panel"><h2>3. Scene plan</h2><div id="scenes" class="hint">Your scenes will appear here after you select “Create scenes”.</div></div>
+</section>
+</main>
+<footer>Educational content only. Always verify pharmaceutical information against approved SOPs, validated process documents and applicable GMP requirements. This tool does not provide manufacturing instructions or replace site procedures.</footer>
+<script>
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d');
+let scenes=[],playing=false,stopRequested=false,recorder=null,raf=0;
+const palettes=[['#0a2940','#16b8b2'],['#10233c','#5597d9'],['#132c32','#55c99d'],['#251d42','#9c8af0']];
+function makeScenes(){
+ const topic=$('topic').value.trim()||'Pharma manufacturing';
+ const hook=$('hook').value.trim()||topic;
+ const raw=$('script').value.trim();
+ const chunks=raw.split(/(?<=[.!?।])\s+/).filter(Boolean);
+ scenes=[{title:hook,body:'A quick pharma manufacturing explainer',kind:'intro'}];
+ chunks.forEach((s,i)=>scenes.push({title:['UNDERSTAND THE PROCESS','CONTROL & MONITORING','QUALITY FIRST','KEY TAKEAWAY'][i%4],body:s,kind:'info'}));
+ scenes.push({title:'FOLLOW FOR MORE',body:'Pharma · API · Manufacturing · GMP',kind:'end'});
+ $('scenes').innerHTML=scenes.map((s,i)=>'<div class="scene"><b>Scene '+(i+1)+' · '+escapeHtml(s.title)+'</b><div class="hint">'+escapeHtml(s.body)+'</div></div>').join('');
+ $('status').textContent=scenes.length+' scenes ready';drawScene(0,0);
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function wrap(text,max){let words=text.split(/\s+/),lines=[],line='';for(const w of words){if((line+' '+w).trim().length>max){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);return lines}
+function drawScene(index,progress){
+ const s=scenes[index]||{title:'PHARMA VIDEO STUDIO',body:'Create your first explainer',kind:'intro'};
+ const p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,1080,1920);g.addColorStop(0,p[0]);g.addColorStop(1,'#06101c');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+ // Decorative reactor illustration
+ ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle=p[1];ctx.lineWidth=12;
+ ctx.beginPath();ctx.roundRect(250,250,580,650,110);ctx.stroke();ctx.beginPath();ctx.moveTo(540,170);ctx.lineTo(540,250);ctx.moveTo(540,900);ctx.lineTo(540,1030);ctx.moveTo(320,500);ctx.lineTo(760,500);ctx.moveTo(540,420);ctx.lineTo(440,650);ctx.moveTo(540,420);ctx.lineTo(640,650);ctx.stroke();
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(340+i*100,1050+Math.sin(progress*6+i)*22,8,0,Math.PI*2);ctx.fillStyle=p[1];ctx.fill()}
+ ctx.restore();
+ ctx.fillStyle=p[1];ctx.fillRect(70,115,150,12);
+ ctx.font='bold 34px system-ui';ctx.fillStyle='#b8d5e8';ctx.fillText('PHARMA • API EXPLAINER',70,185);
+ ctx.font='bold 76px system-ui';ctx.fillStyle='#fff';
+ let titleLines=wrap(s.title,20);titleLines.forEach((l,i)=>ctx.fillText(l,70,1220+i*92));
+ ctx.font='46px system-ui';ctx.fillStyle='#d4e5f2';wrap(s.body,34).slice(0,6).forEach((l,i)=>ctx.fillText(l,70,1470+i*68));
+ ctx.fillStyle='#8faec5';ctx.font='30px system-ui';ctx.fillText('EDUCATIONAL • GMP AWARENESS',70,1800);
+ ctx.fillStyle=p[1];ctx.fillRect(70,1850,940*progress,10);
+}
+function drawAt(t){let dur=Number($('duration').value),idx=Math.min(scenes.length-1,Math.floor(t/dur)),prog=(t/dur)%1;drawScene(idx,prog);$('timer').textContent='00:'+String(Math.floor(t)).padStart(2,'0')}
+async function runPreview(exporting){
+ if(!scenes.length)makeScenes();if(playing)return;
+ playing=true;stopRequested=false;$('stopBtn').disabled=false;$('previewBtn').disabled=true;$('exportBtn').disabled=true;
+ const dur=Number($('duration').value),total=dur*scenes.length,start=performance.now();
+ let stream=canvas.captureStream(30),audioUrl=null,audioEl=null,audioStream=null;
+ if(exporting&&$('voice').files[0]){
+   audioUrl=URL.createObjectURL($('voice').files[0]);audioEl=new Audio(audioUrl);audioEl.crossOrigin='anonymous';
+   try{await audioEl.play().catch(()=>{});const ac=new AudioContext(),src=ac.createMediaElementSource(audioEl),dest=ac.createMediaStreamDestination();src.connect(dest);src.connect(ac.destination);audioStream=dest.stream.getAudioTracks()[0];if(audioStream)stream.addTrack(audioStream)}catch(e){console.warn('Audio capture unavailable',e)}
+ }
+ if(exporting){
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1800000});}catch(e){recorder=new MediaRecorder(stream)}
+  const parts=[];recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  recorder.onstop=()=>{const blob=new Blob(parts,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pharma-explainer.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='Export complete · '+(blob.size/1048576).toFixed(2)+' MB';};
+  recorder.start();
+ }
+ function frame(now){if(stopRequested||((now-start)/1000)>=total){finish();return}const t=(now-start)/1000;drawAt(t);raf=requestAnimationFrame(frame)}
+ function finish(){cancelAnimationFrame(raf);if(recorder&&recorder.state!=='inactive')recorder.stop();if(audioEl){audioEl.pause();URL.revokeObjectURL(audioUrl)}playing=false;$('stopBtn').disabled=true;$('previewBtn').disabled=false;$('exportBtn').disabled=false;if(!exporting)$('status').textContent='Preview finished'}
+ $('status').textContent=exporting?'Rendering video…':'Playing preview';drawAt(0);raf=requestAnimationFrame(frame);
+}
+$('build').onclick=makeScenes;
+$('sample').onclick=()=>{$('topic').value='How an API reactor works';$('hook').value='How are medicines made safely?';$('script').value='An API reactor is a closed process vessel used in pharmaceutical manufacturing.\nTemperature, agitation and process parameters are monitored according to approved procedures.\nGMP systems support traceability, cleaning, documentation and quality oversight.\nAlways follow validated site procedures and approved batch records.\nFollow for more pharma and API manufacturing explainers!';makeScenes()};
+$('previewBtn').onclick=()=>runPreview(false);$('exportBtn').onclick=()=>runPreview(true);$('stopBtn').onclick=()=>{stopRequested=true};
+drawScene(0,0);
+</script></body></html>
