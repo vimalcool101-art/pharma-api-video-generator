@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,800
+API manufacturing mein reactor sirf tank nahi!
+
+2
+00:00:04,900 --> 00:00:10,800
+It is a controlled process system.
+
+3
+00:00:11,000 --> 00:00:16,800
+Vessel aur agitator — process space aur mixing.
+
+4
+00:00:17,000 --> 00:00:25,800
+Jacket, sensors aur safety interlocks.
+
+5
+00:00:26,000 --> 00:00:34,800
+Utilities, cleaning, documentation aur GMP.
+
+6
+00:00:35,000 --> 00:00:43,800
+Subscribe for practical Pharma API videos!
