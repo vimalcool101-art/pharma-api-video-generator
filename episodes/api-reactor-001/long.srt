@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,800
+API medicine ke peeche kaunsi technology kaam karti hai?
+
+2
+00:00:04,800 --> 00:00:09,000
+Meet the API REACTOR
+
+3
+00:00:09,200 --> 00:00:19,800
+Reactor sirf steel tank nahi — ek controlled system hai.
+
+4
+00:00:20,100 --> 00:00:22,100
+Reactor ke main parts samajhte hain.
+
+5
+00:00:22,800 --> 00:00:29,800
+Reactor vessel process ke liye controlled space deta hai.
+
+6
+00:00:29,800 --> 00:00:35,800
+Design product, process aur cleaning needs par depend karta hai.
+
+7
+00:00:36,100 --> 00:00:41,500
+Agitator material ko mix karta hai.
+
+8
+00:00:41,700 --> 00:00:50,100
+Proper mixing batch uniformity mein help karti hai.
+
+9
+00:00:50,500 --> 00:01:01,500
+Jacket ya coil se heating aur cooling utility circulate hoti hai.
+
+10
+00:01:01,700 --> 00:01:09,600
+Temperature product quality aur process ko affect kar sakta hai.
+
+11
+00:01:09,800 --> 00:01:19,100
+Sensors, pressure monitoring, alarms aur interlocks.
+
+12
+00:01:19,300 --> 00:01:25,900
+Operator ko abnormal condition samajhne mein help karte hain.
+
+13
+00:01:26,200 --> 00:01:38,600
+Cooling water, chilled water, steam, compressed air aur vacuum.
+
+14
+00:01:38,900 --> 00:01:48,200
+Production ke saath quality, cleaning aur GMP compliance.
+
+15
+00:01:48,400 --> 00:02:01,500
+BMR, SOP, cleaning, calibration aur maintenance records.
+
+16
+00:02:01,700 --> 00:02:15,900
+Safety: trained staff, pressure protection aur emergency arrangements.
+
+17
+00:02:16,100 --> 00:02:26,300
+API reactor is a combination of vessel, utilities and safety systems.
+
+18
+00:02:26,500 --> 00:02:36,400
+Subscribe for more practical Pharma and API manufacturing videos.
