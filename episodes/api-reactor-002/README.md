@@ -20,3 +20,8 @@ The on-screen values are illustrative animation graphics, not operating setpoint
 
 ## Render source
 See [render.py](render.py). Requires Python, Pillow, NumPy and FFmpeg.
+
+
+## Cinematic 3D rebuild
+
+The current workflow uses Blender to create a modeled SS316L reactor with vessel heads, jacket shell, motor and gearbox, agitator shaft and impellers, baffles, manway, nozzles, sight glass, utility inlet/return piping, valves, drain, instrumentation, studio lighting and six camera views. GitHub Actions renders these views, assembles the documentary and vertical short, adds Hinglish narration and subtitles, and verifies the exported files. Illustrative geometry and values are educational visuals, not validated engineering drawings or operating instructions.
