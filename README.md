@@ -27,3 +27,7 @@ https://vimalcool101-art.github.io/pharma-api-video-generator/
 - Audio capture from an uploaded file depends on browser MediaRecorder support.
 - Keep scripts concise for smaller exports. Convert WebM to MP4 with a trusted local converter if your publishing workflow requires MP4.
 - All pharma content must be checked against approved SOPs, validated process documents and applicable GMP requirements. This app is for education and does not provide operational manufacturing instructions.
+
+## Latest finished episode
+
+- [Episode 001 — API Reactor Explained](episodes/api-reactor-001/README.md): approved Hinglish explainer, captions, YouTube metadata and production notes. Final MP4 exports and renderer source are saved in the connected HeyGen Library.
