@@ -3,7 +3,7 @@ Run: python render.py. Requires pillow, numpy and ffmpeg.
 """
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np, math, os, subprocess
-W,H,FPS=1280,720,15
+W,H,FPS=1280,720,12
 OUT="output"
 os.makedirs(OUT,exist_ok=True)
 FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -64,4 +64,4 @@ def render(name,seconds):
     for i in range(seconds*FPS): frame(i/FPS,seconds).save(f"{folder}/{i:05d}.jpg",quality=90)
     subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",f"{folder}/%05d.jpg","-c:v","libx264","-pix_fmt","yuv420p","-crf","22",f"{OUT}/{name}.mp4"],check=True)
 if __name__=="__main__":
-    render("long",40); render("short",20)
+    render("long",285); render("short",48)
