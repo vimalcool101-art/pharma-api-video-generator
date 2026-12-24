@@ -9,20 +9,20 @@ scene.render.engine='BLENDER_EEVEE'
 scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
 scene.render.film_transparent=False
-scene.world.color=(0.018,0.025,0.04)
+scene.world.color=(0.055,0.065,0.075)
 scene.view_settings.view_transform='AgX'
 def mat(name,color,metal=0,rough=.35):
     m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
     p=m.node_tree.nodes.get('Principled BSDF'); p.inputs['Base Color'].default_value=(*color,1); p.inputs['Metallic'].default_value=metal; p.inputs['Roughness'].default_value=rough
     return m
-steel=mat('Brushed SS316L stainless steel',(0.42,.52,.59),.88,.22)
-polished=mat('Polished stainless highlights',(.72,.82,.88),.94,.14)
+steel=mat('Brushed SS316L stainless steel',(0.56,.62,.66),.92,.28)
+polished=mat('Polished stainless highlights',(.82,.87,.9),.96,.18)
 dark=mat('Machinery graphite',(.045,.07,.095),.72,.28)
 blue=mat('Utility pipe blue',(.035,.22,.48),.55,.27)
 teal=mat('Utility pipe teal',(.025,.42,.38),.5,.25)
 amber=mat('Safety brass',(.8,.39,.08),.65,.24)
 glass=mat('Sight glass',(.025,.16,.2),.25,.12)
-floor=mat('Cleanroom floor',(.035,.055,.075),.28,.45)
+floor=mat('Cleanroom epoxy floor',(.12,.14,.15),.18,.38)
 def assign(obj,material): obj.data.materials.append(material); return obj
 def cyl(name,loc,r,depth,material,vertices=96,bevel=.035):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=r, depth=depth, location=loc)
@@ -54,9 +54,17 @@ cyl('Main SS316L vessel shell',(0,0,3.55),1.55,3.65,steel,128,.07)
 uv('Upper dished head',(0,0,5.38),(1.54,1.54,.55),steel)
 uv('Lower dished head',(0,0,1.72),(1.54,1.54,.5),steel)
 # jacket represented by outer shell bands and top/bottom rings
-cyl('Heating cooling jacket',(0,0,3.48),1.63,2.55,polished,128,.025)
+# Segmented thermal jacket panels preserve visibility of the vessel shell
+for ang in (0,math.pi/2,math.pi,3*math.pi/2):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(1.56*math.cos(ang),1.56*math.sin(ang),3.48))
+    panel=bpy.context.object; panel.name='Segmented thermal jacket panel'
+    panel.dimensions=(.10,1.42,2.28) if ang in (0,math.pi) else (1.42,.10,2.28)
+    panel.rotation_euler[2]=ang
+    assign(panel,polished)
+    bevel=panel.modifiers.new('Jacket panel edge radius','BEVEL'); bevel.width=.035; bevel.segments=3
+    panel.modifiers.new('Jacket panel normals','WEIGHTED_NORMAL')
 # inner visual vessel rim rings
-for z in (2.18,4.78): torus('Jacket perimeter weld seam',(0,0,z),1.635,.035,amber)
+for z in (2.28,4.68): torus('Jacket perimeter weld seam',(0,0,z),1.57,.025,polished)
 for z in (1.78,5.34): torus('Head rolled rim',(0,0,z),1.50,.045,polished)
 # top flange, gearbox, motor and shaft
 cyl('Top mounting flange',(0,0,5.82),.72,.18,polished,96,.035)
@@ -113,8 +121,8 @@ bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.08)); assign(bpy.conte
 def point(obj,target): obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
 def area(name,loc,power,color,size,target):
     bpy.ops.object.light_add(type='AREA',location=loc); o=bpy.context.object; o.name=name; o.data.energy=power; o.data.color=color; o.data.shape='DISK'; o.data.size=size; point(o,target)
-area('Large cool softbox', (1,-7,10),1800,(.72,.84,1),7,(0,0,3.5))
-area('Warm rim light', (5,3,7),2200,(.35,.68,1),5,(0,0,3.5))
+area('Large cool softbox', (1,-7,10),2600,(.82,.9,1),7,(0,0,3.5))
+area('Cool rim light', (5,3,7),2800,(.72,.82,1),5,(0,0,3.5))
 area('Top strip light',(-4,1,8),1500,(1,.72,.46),4,(0,0,4))
 # camera shots
 shots=[
@@ -143,4 +151,4 @@ for name,loc,target,lens in shots:
     cam.location=loc; camdata.lens=lens; point(cam,target)
     scene.render.filepath=os.path.abspath(os.path.join('output','3d_'+name+'.png'))
     bpy.ops.render.render(write_still=True)
-print('Rendered six Blender 3D reactor views')
+print('Rendered eighteen industrial reactor views')
