@@ -1,4 +1,4 @@
-name: Render cinematic 3D Pharma API reactor videos
+name: Render text-to-voice Pharma API explainer videos
 on:
   workflow_dispatch:
   push:
@@ -14,10 +14,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender, FFmpeg and fonts
+      - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg fonts-dejavu-core fonts-noto-core libegl1 libgl1 libxkbcommon0
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -25,20 +25,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install edge-tts
-      - name: Render original SS316L reactor in Blender 3D
+      - name: Create static text-led explainer cards
         working-directory: episodes/api-reactor-002
         run: |
           mkdir -p output/clips output/final
-          blender -b -t 2 --python create_reactor_3d.py
-      - name: Create cinematic scene clips
+          python -m pip install pillow
+          python render.py
+      - name: Assemble static text cards (no animation)
         working-directory: episodes/api-reactor-002
         shell: bash
         run: |
           set -e
-          shots=(01_hero 02_drive 03_jacket 04_instrumentation 05_utilities 06_overhead 07_front 08_rear 09_left 10_right 11_motor_macro 12_manway_macro 13_gauge_macro 14_drain_macro 15_inlet_macro 16_return_macro 17_impeller 18_top_detail)
-          for i in "${!shots[@]}"; do
-            shot="${shots[$i]}"
-            ffmpeg -y -loop 1 -i "output/3d_${shot}.png" -t 15.84 -vf "zoompan=z='min(zoom+0.00032,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps=25," -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "output/clips/scene_$i.mp4"
+          for i in $(seq 0 17); do
+            ffmpeg -y -loop 1 -i "output/text_$(printf '%02d' "$i").png" -t 15.84 -vf "scale=1280:720,format=yuv420p" -r 25 -c:v libx264 -preset veryfast -crf 20 "output/clips/scene_$i.mp4"
           done
           for i in $(seq 0 17); do echo "file scene_${i}.mp4" >> output/clips/list.txt; done
           ffmpeg -y -f concat -safe 0 -i output/clips/list.txt -c copy output/long_visuals.mp4
