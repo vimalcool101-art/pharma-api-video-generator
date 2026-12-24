@@ -65,6 +65,7 @@ jobs:
           Agar aapko API plant engineering, GMP, reactor design, cleaning validation aur practical pharma operations ke clear explainers chahiye, channel subscribe kijiye. Agle episode mein hum P and ID par reactor cleaning aur utility connections ko samjhenge. Thank you for watching.
           EOF
           edge-tts --voice hi-IN-MadhurNeural --rate="-3%" --pitch="+0Hz" --volume="+0%" --file narration.txt --write-media narration.mp3 --write-subtitles narration.srt
+          edge-tts --voice hi-IN-MadhurNeural --rate="-5%" --pitch="-2Hz" --text "API reactor cleaning sirf rinse karna nahi hai! GMP ke under approved cleaning procedures, inspection aur records zaroori hain. CIP har reactor ke liye compulsory nahi. Cleaning effectiveness site-specific validation se verify hoti hai. Pharma engineering ke liye follow karein." --write-media short-narration.mp3 --write-subtitles short-narration.srt
       - name: Prepare readable bottom subtitles
         working-directory: episodes/api-reactor-002
         run: |
@@ -112,7 +113,6 @@ jobs:
         working-directory: episodes/api-reactor-002
         run: |
           ffmpeg -y -i output/long_visuals.mp4 -i narration.mp3 -vf "subtitles=narration_bottom.srt:force_style='FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginL=100,MarginR=100,MarginV=42,WrapStyle=2'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest -movflags +faststart output/final/api-reactor-documentary-16x9.mp4
-          edge-tts --voice hi-IN-MadhurNeural --rate="-5%" --pitch="-2Hz" --text "API reactor cleaning sirf rinse karna nahi hai! GMP ke under approved cleaning procedures, inspection aur records zaroori hain. CIP har reactor ke liye compulsory nahi. Cleaning effectiveness site-specific validation se verify hoti hai. Pharma engineering ke liye follow karein." --write-media short-narration.mp3 --write-subtitles short-narration.srt
           ffmpeg -y -i output/long_visuals.mp4 -i short-narration.mp3 -vf "crop=405:720:x=437:y=0,scale=720:1280,setsar=1,subtitles=short-bottom.srt:force_style='FontName=DejaVu Sans,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginL=58,MarginR=58,MarginV=90,WrapStyle=2'" -map 0:v:0 -map 1:a:0 -t 32 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 160k -shortest -movflags +faststart output/final/api-reactor-short-vertical.mp4
           ffmpeg -y -i output/final/api-reactor-documentary-16x9.mp4 -frames:v 1 -q:v 2 output/final/api-reactor-thumbnail.jpg
       - name: Verify output files
