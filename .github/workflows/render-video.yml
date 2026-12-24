@@ -85,9 +85,9 @@ jobs:
                       lines.append(line); line=word
                   else: line=(line+' '+word).strip()
               if line: lines.append(line)
-              return ['\\n'.join(lines[i:i+2]) for i in range(0,len(lines),2)]
+              return ['\n'.join(lines[i:i+2]) for i in range(0,len(lines),2)]
           src=Path('narration.srt').read_text(encoding='utf-8-sig')
-          blocks=re.split(r'\\n\\s*\\n',src.strip()); out=[]; idx=1
+          blocks=re.split(r'\n\\s*\n',src.strip()); out=[]; idx=1
           for b in blocks:
               lines=b.splitlines()
               if len(lines)<3 or '-->' not in lines[1]: continue
@@ -96,18 +96,18 @@ jobs:
               duration=max(0.1,end-start); part=duration/len(chunks)
               for i,chunk in enumerate(chunks):
                   out += [str(idx),f'{fmt(start+i*part)} --> {fmt(start+(i+1)*part)}',chunk,'']; idx+=1
-          Path('narration_bottom.srt').write_text('\\n'.join(out),encoding='utf-8')
+          Path('narration_bottom.srt').write_text('\n'.join(out),encoding='utf-8')
           PY
           python - <<'PY'
           import re
           from pathlib import Path
           src=Path('short-narration.srt').read_text(encoding='utf-8-sig')
-          blocks=re.split(r'\\n\\s*\\n',src.strip()); out=[]; idx=1
+          blocks=re.split(r'\n\\s*\n',src.strip()); out=[]; idx=1
           for b in blocks:
               lines=b.splitlines()
               if len(lines)<3 or '-->' not in lines[1]: continue
-              out += [str(idx),lines[1],'\\n'.join([' '.join(lines[2:])[i:i+34] for i in range(0,len(' '.join(lines[2:])),34)]),'']; idx+=1
-          Path('short-bottom.srt').write_text('\\n'.join(out),encoding='utf-8')
+              out += [str(idx),lines[1],'\n'.join([' '.join(lines[2:])[i:i+34] for i in range(0,len(' '.join(lines[2:])),34)]),'']; idx+=1
+          Path('short-bottom.srt').write_text('\n'.join(out),encoding='utf-8')
           PY
       - name: Add narration and subtitles, export final videos
         working-directory: episodes/api-reactor-002
