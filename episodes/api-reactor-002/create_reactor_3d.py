@@ -123,7 +123,19 @@ shots=[
  ('03_jacket',(8,-9,4.5),(0,0,3.5),58),
  ('04_instrumentation',(6,-8,5.5),(0,0,4.6),62),
  ('05_utilities',(7,-8,3.0),(0,0,2.9),58),
- ('06_overhead',(5,-7,12),(0,0,3.5),54)
+ ('06_overhead',(5,-7,12),(0,0,3.5),54),
+ ('07_front',(0,-13,4.8),(0,0,3.5),58),
+ ('08_rear',(0,12,4.8),(0,0,3.5),58),
+ ('09_left',(-12,-3,4.8),(0,0,3.5),58),
+ ('10_right',(12,-3,4.8),(0,0,3.5),58),
+ ('11_motor_macro',(2,-5,7.8),(0,0,6.55),72),
+ ('12_manway_macro',(2,-5,6.6),(0,-.25,5.9),78),
+ ('13_gauge_macro',(3,-5,5.9),(1.48,-.2,5.55),85),
+ ('14_drain_macro',(2,-5,2.0),(0,-.35,1.0),78),
+ ('15_inlet_macro',(-4,-5,3.0),(-1.65,-.3,2.6),78),
+ ('16_return_macro',(4,-4,5.2),(1.85,.25,4.35),78),
+ ('17_impeller',(4,-6,3.6),(0,0,3.2),70),
+ ('18_top_detail',(1,-4,9),(0,0,5.8),65)
 ]
 camdata=bpy.data.cameras.new('Cinematic camera'); cam=bpy.data.objects.new('Cinematic camera',camdata); bpy.context.collection.objects.link(cam); scene.camera=cam
 camdata.lens=52
