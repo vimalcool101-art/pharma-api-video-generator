@@ -38,7 +38,7 @@ jobs:
           shots=(01_hero 02_drive 03_jacket 04_instrumentation 05_utilities 06_overhead 07_front 08_rear 09_left 10_right 11_motor_macro 12_manway_macro 13_gauge_macro 14_drain_macro 15_inlet_macro 16_return_macro 17_impeller 18_top_detail)
           for i in "${!shots[@]}"; do
             shot="${shots[$i]}"
-            ffmpeg -y -loop 1 -i "output/3d_${shot}.png" -t 15.84 -vf "zoompan=z='min(zoom+0.00032,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps=25,drawbox=x=0:y=0:w=iw:h=105:color=0x071321@0.78:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='PHARMA GMP  /  REACTOR CLEANING':fontcolor=0x54e2d2:fontsize=22:x=58:y=25,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${shot#*_}':fontcolor=white:fontsize=34:x=58:y=55" -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "output/clips/scene_$i.mp4"
+            ffmpeg -y -loop 1 -i "output/3d_${shot}.png" -t 15.84 -vf "zoompan=z='min(zoom+0.00032,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps=25," -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "output/clips/scene_$i.mp4"
           done
           for i in $(seq 0 17); do echo "file scene_${i}.mp4" >> output/clips/list.txt; done
           ffmpeg -y -f concat -safe 0 -i output/clips/list.txt -c copy output/long_visuals.mp4
@@ -66,12 +66,55 @@ jobs:
           Agar aapko API plant engineering, GMP, reactor design, cleaning validation aur practical pharma operations ke clear explainers chahiye, channel subscribe kijiye. Agle episode mein hum P and ID par reactor cleaning aur utility connections ko samjhenge. Thank you for watching.
           EOF
           edge-tts --voice hi-IN-MadhurNeural --rate="-3%" --pitch="+0Hz" --volume="+0%" --file narration.txt --write-media narration.mp3 --write-subtitles narration.srt
+      - name: Prepare readable bottom subtitles
+        working-directory: episodes/api-reactor-002
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          def stamp(s):
+              h,m,rest=s.split(':'); sec,ms=rest.split(',')
+              return int(h)*3600+int(m)*60+int(sec)+int(ms)/1000
+          def fmt(t):
+              ms=round(t*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); s,ms=divmod(ms,1000)
+              return f'{h:02}:{m:02}:{s:02},{ms:03}'
+          def wrap(text, width=38):
+              words=text.split(); lines=[]; line=''
+              for word in words:
+                  if len((line+' '+word).strip())>width and line:
+                      lines.append(line); line=word
+                  else: line=(line+' '+word).strip()
+              if line: lines.append(line)
+              return ['\\n'.join(lines[i:i+2]) for i in range(0,len(lines),2)]
+          src=Path('narration.srt').read_text(encoding='utf-8-sig')
+          blocks=re.split(r'\\n\\s*\\n',src.strip()); out=[]; idx=1
+          for b in blocks:
+              lines=b.splitlines()
+              if len(lines)<3 or '-->' not in lines[1]: continue
+              a,z=[x.strip() for x in lines[1].split('-->')]
+              start,end=stamp(a),stamp(z); chunks=wrap(' '.join(lines[2:]))
+              duration=max(0.1,end-start); part=duration/len(chunks)
+              for i,chunk in enumerate(chunks):
+                  out += [str(idx),f'{fmt(start+i*part)} --> {fmt(start+(i+1)*part)}',chunk,'']; idx+=1
+          Path('narration_bottom.srt').write_text('\\n'.join(out),encoding='utf-8')
+          PY
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          src=Path('short-narration.srt').read_text(encoding='utf-8-sig')
+          blocks=re.split(r'\\n\\s*\\n',src.strip()); out=[]; idx=1
+          for b in blocks:
+              lines=b.splitlines()
+              if len(lines)<3 or '-->' not in lines[1]: continue
+              out += [str(idx),lines[1],'\\n'.join([' '.join(lines[2:])[i:i+34] for i in range(0,len(' '.join(lines[2:])),34)]),'']; idx+=1
+          Path('short-bottom.srt').write_text('\\n'.join(out),encoding='utf-8')
+          PY
       - name: Add narration and subtitles, export final videos
         working-directory: episodes/api-reactor-002
         run: |
-          ffmpeg -y -i output/long_visuals.mp4 -i narration.mp3 -vf "subtitles=narration.srt:force_style='FontName=DejaVu Sans,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BackColour=&HCC071321,BorderStyle=3,Outline=1,Shadow=0,Alignment=2,MarginL=110,MarginR=110,MarginV=68,WrapStyle=0'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest -movflags +faststart output/final/api-reactor-documentary-16x9.mp4
+          ffmpeg -y -i output/long_visuals.mp4 -i narration.mp3 -vf "subtitles=narration_bottom.srt:force_style='FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginL=100,MarginR=100,MarginV=42,WrapStyle=2'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest -movflags +faststart output/final/api-reactor-documentary-16x9.mp4
           edge-tts --voice hi-IN-MadhurNeural --rate="-5%" --pitch="-2Hz" --text "API reactor cleaning sirf rinse karna nahi hai! GMP ke under approved cleaning procedures, inspection aur records zaroori hain. CIP har reactor ke liye compulsory nahi. Cleaning effectiveness site-specific validation se verify hoti hai. Pharma engineering ke liye follow karein." --write-media short-narration.mp3 --write-subtitles short-narration.srt
-          ffmpeg -y -i output/long_visuals.mp4 -i short-narration.mp3 -vf "crop=405:720:x=437:y=0,scale=720:1280,setsar=1,subtitles=short-narration.srt:force_style='FontName=DejaVu Sans,FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BackColour=&HCC071321,BorderStyle=3,Outline=1,Shadow=0,Alignment=2,MarginL=70,MarginR=70,MarginV=185,WrapStyle=0'" -map 0:v:0 -map 1:a:0 -t 32 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 160k -shortest -movflags +faststart output/final/api-reactor-short-vertical.mp4
+          ffmpeg -y -i output/long_visuals.mp4 -i short-narration.mp3 -vf "crop=405:720:x=437:y=0,scale=720:1280,setsar=1,subtitles=short-bottom.srt:force_style='FontName=DejaVu Sans,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginL=58,MarginR=58,MarginV=90,WrapStyle=2'" -map 0:v:0 -map 1:a:0 -t 32 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -af "highpass=f=75,lowpass=f=14500,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 160k -shortest -movflags +faststart output/final/api-reactor-short-vertical.mp4
           ffmpeg -y -i output/final/api-reactor-documentary-16x9.mp4 -frames:v 1 -q:v 2 output/final/api-reactor-thumbnail.jpg
       - name: Verify output files
         working-directory: episodes/api-reactor-002
