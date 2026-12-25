@@ -90,7 +90,7 @@ EOF
               if line: lines.append(line)
               return ['\n'.join(lines[i:i+2]) for i in range(0,len(lines),2)]
           src=Path('narration.srt').read_text(encoding='utf-8-sig')
-          blocks=re.split(r'\n\\s*\n',src.strip()); out=[]; idx=1
+          blocks=re.split(r'\n\s*\n',src.strip()); out=[]; idx=1
           for b in blocks:
               lines=b.splitlines()
               if len(lines)<3 or '-->' not in lines[1]: continue
@@ -105,7 +105,7 @@ EOF
           import re
           from pathlib import Path
           src=Path('short-narration.srt').read_text(encoding='utf-8-sig')
-          blocks=re.split(r'\n\\s*\n',src.strip()); out=[]; idx=1
+          blocks=re.split(r'\n\s*\n',src.strip()); out=[]; idx=1
           for b in blocks:
               lines=b.splitlines()
               if len(lines)<3 or '-->' not in lines[1]: continue
