@@ -1,0 +1,7 @@
+name = "pharma-api-youtube-automation"
+main = "src/index.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+# Add D1 and R2 bindings only after resources are created in your account.
+# Never put API tokens, OAuth secrets, or passwords in this file.
