@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:06,000
+SS316L reactor passivation ka matlab sirf shine nahi.
+
+2
+00:00:06,000 --> 00:00:13,000
+Ye surface condition aur corrosion resistance ko support karti hai.
+
+3
+00:00:13,000 --> 00:00:21,000
+Cleaning ka replacement nahi, sterilization nahi, weld repair bhi nahi.
+
+4
+00:00:21,000 --> 00:00:29,000
+Correct material, fabrication, documented treatment aur QA verification zaroori.
+
+5
+00:00:29,000 --> 00:00:33,000
+Follow for pharma engineering.
