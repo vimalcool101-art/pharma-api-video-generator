@@ -1,0 +1,31 @@
+TITLE: SS316L Reactor Passivation — What It Does and What It Does Not Do
+
+[HOOK]
+API plant mein SS316L reactor ka shiny dikhna enough nahi hai. Ek important question hai: passivation exactly kya karti hai? Aur kya passivation karne se reactor automatically clean, corrosion-proof ya sterile ho jata hai? Short answer — no. Aaj is difference ko simple Hinglish mein samjhenge.
+
+[INTRO]
+Stainless steel ki corrosion resistance uski surface par naturally banne wali very thin chromium-rich passive film se linked hoti hai. Ye film surface ko corrosive environment ke against protect karne mein help karti hai. Fabrication, welding, grinding, handling ya contamination ke baad surface condition change ho sakti hai. Isliye material grade ke saath surface condition aur fabrication quality bhi matter karti hai.
+
+[PASSIVATION]
+Passivation ek controlled chemical surface treatment hai, jiska purpose suitable stainless-steel surface par free iron aur other surface contamination ko remove karne mein help karna aur passive condition ko support karna hota hai. Exact treatment chemistry, procedure aur acceptance checks material grade, component design, service conditions aur applicable specification par depend karte hain. Isliye ek universal chemical recipe sab reactors ke liye safe ya correct nahi hoti.
+
+[CLEANING VS PASSIVATION]
+Yahan sabse common confusion hai: cleaning aur passivation same nahi hain. Cleaning ka purpose process soil, product residue, oils aur cleaning-agent residues ko remove karna hai. Passivation surface chemistry aur corrosion resistance ko support karne ke liye hoti hai. Agar surface par oil, grease, weld scale ya heavy contamination hai, toh bina suitable pre-cleaning ke passivation ko magic solution samajhna galat hoga. Sequence aur method approved procedure mein defined hone chahiye.
+
+[WELD AND FABRICATION]
+Reactor ke product-contact side par weld quality, heat tint, crevices, roughness, drainability aur inaccessible pockets ko engineering review mein consider karna hota hai. Passivation poor weld profile, cracks, deep scratches, bad design ya wrong material ko repair nahi karti. Aise defects ko fabrication specification, inspection aur qualified repair process ke through address karna hota hai. Material traceability aur weld documentation bhi important records hain.
+
+[PHARMA CONTEXT]
+ICH Q7 ke equipment guidance ke mutabik API manufacturing equipment intended use, cleaning aur maintenance ke liye suitable hona chahiye. Product-contact surfaces API quality ko adversely affect nahi karni chahiye. WHO guidance on water for pharmaceutical use 316L stainless steel aur initial installation ya significant modification ke baad documented passivation ka discussion karti hai — lekin woh water-system context hai. Isko har API reactor par automatically applicable universal instruction nahi samajhna chahiye.
+
+[VERIFICATION AND RELEASE]
+Passivation ke baad sirf visual shine dekhkar release decision nahi lena chahiye. Approved procedure ke according rinse quality, surface inspection, required test results, equipment condition aur documentation review ki zaroorat ho sakti hai. Acceptance criteria applicable specification aur site quality system define karte hain. Rinse water type, sampling points, test method aur limits ko is video se copy mat kijiye. Ye site-specific validated or qualified controls hain.
+
+[WHAT PASSIVATION DOES NOT DO]
+Passivation sterilization nahi hai. Ye cleaning validation ka replacement nahi hai. Ye wrong alloy ko correct grade mein convert nahi karti. Ye damaged weld, corrosion pit, crevice ya mechanical defect ko automatically fix nahi karti. Aur passivation ke baad bhi unsuitable process chemistry stainless steel ko attack kar sakti hai. Compatibility assessment aur routine inspection important rehte hain.
+
+[TAKEAWAY]
+Toh simple rule yaad rakhiye: correct material selection, good fabrication, effective cleaning, suitable passivation where required, documented verification aur QA-approved release — ye sab ek system ke parts hain. Passivation ek important control ho sakti hai, lekin complete GMP assurance ka substitute nahi.
+
+[CLOSE]
+Aapko API reactor, SS316L equipment, utilities aur GMP engineering ke practical explainers chahiye, toh Pharma API Manufacturing channel ko subscribe kijiye. Next episode mein hum reactor jacket aur utility connections ko samjhenge. Thank you!
