@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:12,000
+SS316L reactor shiny dikhna enough nahi hai.
+
+2
+00:00:12,000 --> 00:00:25,000
+Passivation kya karti hai — aur kya nahi karti?
+
+3
+00:00:25,000 --> 00:00:39,000
+Stainless steel ki corrosion resistance surface par chromium-rich passive film se linked hoti hai.
+
+4
+00:00:39,000 --> 00:00:54,000
+Welding, grinding aur handling surface condition ko affect kar sakte hain.
+
+5
+00:00:54,000 --> 00:01:09,000
+Passivation ek controlled surface treatment hai; universal chemical recipe nahi.
+
+6
+00:01:09,000 --> 00:01:24,000
+Cleaning process soil aur residues remove karti hai. Dono same nahi hain.
+
+7
+00:01:24,000 --> 00:01:40,000
+Suitable pre-cleaning aur approved sequence important hain.
+
+8
+00:01:40,000 --> 00:01:56,000
+Passivation poor weld, crack ya deep defect ko repair nahi karti.
+
+9
+00:01:56,000 --> 00:02:12,000
+ICH Q7 equipment ko intended use, cleaning aur maintenance ke liye suitable chahta hai.
+
+10
+00:02:12,000 --> 00:02:28,000
+WHO ka cited passivation guidance pharmaceutical water systems ke context mein hai.
+
+11
+00:02:28,000 --> 00:02:44,000
+Har API reactor par ise universal instruction nahi samajhna chahiye.
+
+12
+00:02:44,000 --> 00:03:00,000
+Verification aur acceptance criteria approved procedure se define hote hain.
+
+13
+00:03:00,000 --> 00:03:16,000
+Visual shine akela QA release ka proof nahi hai.
+
+14
+00:03:16,000 --> 00:03:32,000
+Passivation sterilization ya cleaning validation ka replacement nahi hai.
+
+15
+00:03:32,000 --> 00:03:48,000
+Material compatibility aur routine inspection bhi zaroori hain.
+
+16
+00:03:48,000 --> 00:04:04,000
+Correct material, fabrication, cleaning, treatment aur documented review — sab milkar control dete hain.
+
+17
+00:04:04,000 --> 00:04:20,000
+Passivation ek control hai, complete GMP system nahi.
+
+18
+00:04:20,000 --> 00:04:32,000
+API engineering explainers ke liye channel subscribe kijiye. Thank you!
