@@ -1,0 +1,25 @@
+Aapke API plant mein compressed air sirf ek utility nahi hai. Agar ye product, product-contact surface, ya process ke critical point tak pahunchti hai, toh ye product quality ka risk bhi ban sakti hai.
+
+Sabse pehle ek important difference samjhiye. Instrument air aur process compressed air hamesha same requirement nahi rakhte. Instrument air normally pneumatic instruments aur actuators ko operate karti hai. Process air kisi process step mein product ko touch kar sakti hai, product-contact surface ko touch kar sakti hai, ya process gas ki tarah use ho sakti hai. Isliye dono ko bina assessment ke ek hi specification dena sahi approach nahi hai.
+
+ICH Q7 section 4.20 kehta hai ki product quality ko impact karne wali utilities — jaise gases, compressed air, steam aur HVAC — appropriately qualified aur monitored honi chahiye. Limits exceed hone par suitable action lena chahiye, aur utility drawings available honi chahiye.
+
+Ab contamination ke main risks dekhiye. Pehla hai particles — dust, rust ya piping se aane wale solid contaminants. Doosra hai water — moisture aur condensate. Teesra hai oil — liquid oil, aerosol ya vapour. Application ke hisaab se microorganisms aur other contaminants bhi evaluate karne pad sakte hain.
+
+Ek common misunderstanding hai: oil-free compressor lagaya, matlab compressed air pharma-grade ho gayi. Not necessarily. Oil-free compressor oil-related risk ko reduce kar sakta hai, lekin moisture, particles, downstream piping contamination, filter integrity, condensate management aur point-of-use condition ko automatically solve nahi karta.
+
+Isliye engineering team ko pehle point-of-use map banana chahiye. Kaunsi line sirf pneumatic actuator ke liye hai? Kaunsi line product transfer, drying, vessel purging, vacuum break ya direct product-contact application mein use hoti hai? Kaunse points product-contact equipment ke andar discharge karte hain? Risk assessment mein in uses ko clearly document kijiye.
+
+System design mein compressor ke saath dryer, filters, drains, receiver, distribution piping aur point-of-use arrangement ko complete system ke roop mein evaluate karna hota hai. Filter lagana alone proof nahi hai. Differential pressure, filter replacement, drain function, maintenance, sampling access aur system change control bhi important hain.
+
+Quality specification application-specific honi chahiye. ISO 8573-1 particles, water aur total oil jaise compressed-air contaminant classes ko describe karne ke liye commonly used framework hai. Lekin video mein koi universal class ya numerical limit recommend nahi ki ja rahi. Correct class aur test method process risk, product requirements, equipment design aur applicable regulatory commitments ke basis par site quality system mein approve honi chahiye.
+
+Qualification ka matlab sirf compressor start karke pressure check karna nahi. Intended use confirm karo, system drawings verify karo, materials aur components review karo, installation aur operation checks complete karo, aur critical points par justified testing establish karo. Monitoring frequency bhi risk, historical performance, maintenance aur deviation trends ke basis par define honi chahiye.
+
+Agar moisture, oil, particles ya pressure excursion ka alert aaye, toh sirf alarm reset karke production continue karna safe quality decision nahi hai. Impact assessment karo: kaunse users affected the, kis time window mein, product ya product-contact surfaces exposed the ya nahi, aur kya batch hold, investigation, additional testing ya corrective action required hai. Decision approved deviation procedure ke through QA ke saath lena chahiye.
+
+Ek aur practical point: utility line identification aur updated drawings. Maintenance ke baad wrong connection, bypass, unapproved hose ya filter change cross-contamination risk create kar sakta hai. Temporary arrangement ko bhi control, document aur review karna zaroori hai.
+
+Toh takeaway simple hai: compressed air ko sirf compressor ki specification se judge mat kijiye. Point of use, contamination risk, qualification, monitoring aur QA-approved response — ye sab milkar GMP control banate hain.
+
+Aapke plant mein compressed air ke critical points ka documented risk assessment hai? Comment mein batayein. Pharma API Manufacturing Guide ko follow kijiye for practical GMP and plant engineering explainers.
