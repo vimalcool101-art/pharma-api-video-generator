@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:06,000
+Compressed air bhi product quality ka risk ho sakti hai
+
+2
+00:00:06,000 --> 00:00:13,000
+Instrument air aur process air ka use alag ho sakta hai
+
+3
+00:00:13,000 --> 00:00:20,000
+ICH Q7 product-impacting utilities ko qualify karne ko kehta hai
+
+4
+00:00:20,000 --> 00:00:27,000
+Particles, moisture aur oil contamination evaluate karo
+
+5
+00:00:27,000 --> 00:00:34,000
+Oil-free compressor alone enough nahi
+
+6
+00:00:34,000 --> 00:00:41,000
+Dryer, filters, drains aur piping bhi matter karte hain
+
+7
+00:00:41,000 --> 00:00:48,000
+Har point of use ka risk map banao
+
+8
+00:00:48,000 --> 00:00:55,000
+Specification actual application ke hisaab se banao
+
+9
+00:00:55,000 --> 00:01:02,000
+Qualification sirf pressure check nahi hai
+
+10
+00:01:02,000 --> 00:01:09,000
+Monitoring aur maintenance records review karo
+
+11
+00:01:09,000 --> 00:01:16,000
+Excursion par product impact assess karo
+
+12
+00:01:16,000 --> 00:01:23,000
+QA ke saath approved deviation process follow karo
+
+13
+00:01:23,000 --> 00:01:30,000
+Temporary bypass aur changes bhi control karo
+
+14
+00:01:30,000 --> 00:01:37,000
+GMP control is more than compressor pressure
+
+15
+00:01:37,000 --> 00:01:44,000
+Point of use, qualification aur monitoring important hain
+
+16
+00:01:44,000 --> 00:01:51,000
+Compressed air ko system ke roop mein evaluate karo
+
+17
+00:01:51,000 --> 00:01:58,000
+Follow for more API plant engineering explainers
