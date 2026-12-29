@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,000
+Compressed air sirf pressure ka matter nahi
+
+2
+00:00:04,000 --> 00:00:09,000
+Product contact ho toh contamination risk assess karo
+
+3
+00:00:09,000 --> 00:00:14,000
+Particles, moisture aur oil matter karte hain
+
+4
+00:00:14,000 --> 00:00:20,000
+Oil-free compressor alone enough nahi
+
+5
+00:00:20,000 --> 00:00:26,000
+ICH Q7 requires qualification and monitoring
+
+6
+00:00:26,000 --> 00:00:33,000
+Point-of-use risk assessment is the GMP approach
