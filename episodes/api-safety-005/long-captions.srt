@@ -1,39 +1,47 @@
 1
-00:00:00,000 --> 00:00:05,000
-Nitrogen process ko protect kar sakta hai.
+00:00:00,000 --> 00:00:25,000
+Nitrogen process protection ke liye use hota hai.
 
 2
-00:00:05,000 --> 00:00:10,000
-Lekin uncontrolled release serious hazard hai.
+00:00:25,000 --> 00:00:50,000
+Lekin uncontrolled release worker safety risk hai.
 
 3
-00:00:10,000 --> 00:00:15,000
-Nitrogen colourless aur odourless hai.
+00:00:50,000 --> 00:01:15,000
+Nitrogen colourless aur odourless hota hai.
 
 4
-00:00:15,000 --> 00:00:20,000
+00:01:15,000 --> 00:01:40,000
 Ye breathing air se oxygen displace kar sakta hai.
 
 5
-00:00:20,000 --> 00:00:25,000
-Process target application-specific hota hai.
+00:01:40,000 --> 00:02:05,000
+Process inerting target application-specific hota hai.
 
 6
-00:00:25,000 --> 00:00:30,000
-Supply purity aur vessel oxygen alag measurements hain.
+00:02:05,000 --> 00:02:30,000
+OSHA 19.5% worker atmosphere definition hai.
 
 7
-00:00:30,000 --> 00:00:35,000
-Safe venting aur monitoring zaroori hai.
+00:02:30,000 --> 00:02:55,000
+Isko reactor inerting setpoint mat samjhiye.
 
 8
-00:00:35,000 --> 00:00:40,000
-Confined-space permit controls follow karein.
+00:02:55,000 --> 00:03:20,000
+Supply purity aur vessel oxygen alag measurements hain.
 
 9
-00:00:40,000 --> 00:00:45,000
-Untrained rescue entry kabhi attempt na karein.
+00:03:20,000 --> 00:03:45,000
+Safe venting, monitoring aur isolation zaroori hain.
 
 10
-00:00:45,000 --> 00:00:50,000
-Nitrogen useful hai. Safety first.
+00:03:45,000 --> 00:04:10,000
+Confined-space entry ke liye permit controls follow karein.
+
+11
+00:04:10,000 --> 00:04:35,000
+Untrained person hazardous space mein rescue ke liye enter na kare.
+
+12
+00:04:35,000 --> 00:04:55,000
+Nitrogen useful hai. Safety first!
