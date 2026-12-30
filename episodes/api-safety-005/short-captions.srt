@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,000
+Nitrogen blanketing process ko protect karti hai.
+
+2
+00:00:03,000 --> 00:00:06,000
+Lekin leak silent danger ban sakti hai.
+
+3
+00:00:06,000 --> 00:00:10,000
+Nitrogen oxygen displace kar sakti hai.
+
+4
+00:00:10,000 --> 00:00:14,000
+Supply purity aur vessel oxygen alag hain.
+
+5
+00:00:14,000 --> 00:00:18,000
+Safe venting aur monitoring zaroori hai.
+
+6
+00:00:18,000 --> 00:00:23,000
+Confined-space permit controls follow karein.
+
+7
+00:00:23,000 --> 00:00:28,000
+Untrained rescue entry mat karein.
+
+8
+00:00:28,000 --> 00:00:33,000
+Nitrogen useful hai. Safety first!
