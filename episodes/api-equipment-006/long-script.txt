@@ -1,0 +1,23 @@
+API Reactor Mechanical Seal: Small Component, Big Quality and Safety Risk
+
+API plant mein reactor ka agitator continuously process ko mix karta hai. Lekin agitator shaft vessel ke andar jaata hai, aur shaft ke around sealing arrangement hota hai. Yahi mechanical seal ek chhota component lag sakta hai, par iska failure product quality, process containment aur plant safety ko affect kar sakta hai.
+
+Mechanical seal ka basic purpose hai rotating shaft aur stationary housing ke beech process fluid leakage ko control karna. Design ke hisaab se seal arrangement single, double ya cartridge type ho sakta hai. Har design ka pressure, temperature, chemical compatibility aur operating envelope alag hota hai. Isliye ek reactor ka seal dusre reactor par bina engineering review ke assume nahi karna chahiye.
+
+API manufacturing mein seal failure ke multiple consequences ho sakte hain. Product ya solvent ka external leakage, contamination ingress, loss of containment, operator exposure, batch interruption aur equipment damage. Agar barrier ya buffer fluid system use hota hai, toh uska pressure, level, temperature aur compatibility bhi approved design ke according monitor karna hota hai. Barrier fluid ka product ke saath possible contact risk assess kiya jana chahiye.
+
+Ab warning signs samjhiye. Seal area par unexpected wetness, repeated leakage, unusual vibration, abnormal temperature, pressure ya level alarm, frequent topping-up, aur unexplained utility consumption — ye investigation trigger ho sakte hain. Lekin sirf ek symptom se root cause confirm nahi hota. Instrument reading, process condition, seal support system aur maintenance history ko saath mein evaluate karna zaroori hai.
+
+ICH Q7 equipment chapter ke mutabik equipment intended use ke liye suitable hona chahiye, product-contact surfaces quality ko adversely affect nahi karni chahiye, aur preventive maintenance procedures established hone chahiye. Section 5.14 lubricants, heating fluids aur coolants ke product-contact risk ko bhi address karta hai. Section 5.20 preventive maintenance schedules aur responsibilities ki expectation rakhta hai. Isliye mechanical seal inspection sirf breakdown ke baad ka kaam nahi; criticality-based maintenance programme ka part hona chahiye.
+
+Maintenance se pehle approved isolation aur permit system follow karein. Reactor ko process state ke hisaab se safe condition mein lana, hazardous material aur pressure sources isolate karna, electrical and mechanical energy control karna, aur site lockout-tagout requirements follow karna zaroori hai. Seal ko pressurised ya rotating equipment par inspect ya repair karne ki koshish nahi karni chahiye. Actual steps site SOP, equipment manual aur risk assessment se hi decide honge.
+
+Replacement ke time correct seal model, material compatibility, elastomer selection, face material, flush plan aur support-system configuration verify karein. Vendor drawing, equipment datasheet aur approved bill of materials ke against parts check karein. Improvised gasket, lubricant ya substitute component product contamination ya premature failure ka risk badha sakta hai.
+
+Repair ke baad QA aur Engineering impact assessment kar sakte hain: kya product-contact area open hua? Kya foreign material enter ho sakta tha? Kya cleaning required hai? Kya instrument calibration, alignment, leak test ya requalification consideration applicable hai? Sab answers equipment design aur site quality system par depend karte hain. Maintenance completion record, replaced part traceability, inspection result aur equipment release status document hona chahiye.
+
+Ek important point: mechanical seal leak ko ignore karke sirf floor clean kar dena sufficient response nahi. Leakage source identify karo, equipment ko site procedure ke mutabik safe state mein lao, deviation ya maintenance notification raise karo, aur QA/EHS/Engineering ko involve karo as applicable. Repeated failure ke liye root-cause analysis mein dry running, misalignment, vibration, unsuitable material, incorrect installation, process upset ya support-system issue jaise possibilities evaluate ki ja sakti hain. Ye examples hain, confirmed diagnosis nahi.
+
+Final takeaway: mechanical seal reactor ka critical containment interface hai. Correct design, compatible materials, condition monitoring, preventive maintenance, safe isolation, qualified repair aur documented release — ye sab milkar reliable API manufacturing support karte hain.
+
+Aapke plant mein agitator seal leakage ko kaise monitor aur trend kiya jata hai? Comments mein apna experience share kijiye. Pharma API Manufacturing Guide ko follow kijiye practical GMP, equipment aur process engineering explainers ke liye.
