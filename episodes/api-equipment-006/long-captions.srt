@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:20,000
+API reactor ka mechanical seal chhota hai, par iska risk bada ho sakta hai.
+
+2
+00:00:20,000 --> 00:00:42,000
+Ye rotating shaft ke around process leakage control karta hai.
+
+3
+00:00:42,000 --> 00:01:05,000
+Seal design duty, pressure, temperature aur chemical compatibility par depend karta hai.
+
+4
+00:01:05,000 --> 00:01:30,000
+Leakage product quality, containment aur worker safety ko impact kar sakti hai.
+
+5
+00:01:30,000 --> 00:01:55,000
+Wetness, vibration aur alarms ko investigate karein; root cause assume na karein.
+
+6
+00:01:55,000 --> 00:02:20,000
+Support system ke parameters approved design ke according monitor hone chahiye.
+
+7
+00:02:20,000 --> 00:02:45,000
+ICH Q7 suitable equipment aur preventive maintenance ki expectation rakhta hai.
+
+8
+00:02:45,000 --> 00:03:10,000
+Maintenance se pehle approved isolation aur permit controls follow karein.
+
+9
+00:03:10,000 --> 00:03:35,000
+Replacement parts ko vendor datasheet aur approved specification se verify karein.
+
+10
+00:03:35,000 --> 00:04:00,000
+Repair ke baad cleanliness aur qualified status ka impact assess karein.
+
+11
+00:04:00,000 --> 00:04:30,000
+Maintenance record, inspection aur QA equipment release documented hone chahiye.
+
+12
+00:04:30,000 --> 00:04:55,000
+Correct design, maintenance aur records reliable API manufacturing support karte hain.
