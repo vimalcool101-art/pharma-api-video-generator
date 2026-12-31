@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,000
+Reactor seal chhota hai, risk bada!
+
+2
+00:00:05,000 --> 00:00:11,000
+Leakage product aur worker safety impact kar sakti hai.
+
+3
+00:00:11,000 --> 00:00:18,000
+Wetness, vibration aur alarms investigate karein.
+
+4
+00:00:18,000 --> 00:00:25,000
+Isolation aur compatible parts zaroori hain.
+
+5
+00:00:25,000 --> 00:00:33,000
+Preventive maintenance. Documented QA release.
