@@ -1,0 +1,49 @@
+1
+00:00:00,000 --> 00:00:18,000
+API process validation ke liye
+exactly three batches mandatory hain?
+
+2
+00:00:18,000 --> 00:00:39,000
+Short answer: aisa universal
+fixed rule nahi hai.
+
+3
+00:00:39,000 --> 00:01:05,000
+Validation ka objective hai
+consistent quality ka scientific evidence.
+
+4
+00:01:05,000 --> 00:01:34,000
+Process knowledge, risk aur
+development data important hain.
+
+5
+00:01:34,000 --> 00:02:05,000
+Critical process parameters aur
+critical quality attributes identify karein.
+
+6
+00:02:05,000 --> 00:02:38,000
+Protocol mein sampling, tests,
+acceptance criteria aur deviations define hon.
+
+7
+00:02:38,000 --> 00:03:12,000
+Batch records aur laboratory results
+collectively review kiye jate hain.
+
+8
+00:03:12,000 --> 00:03:48,000
+Unexpected trends ko investigate karein;
+sirf batch count complete na karein.
+
+9
+00:03:48,000 --> 00:04:20,000
+Continued process verification
+lifecycle monitoring ka part hai.
+
+10
+00:04:20,000 --> 00:04:45,000
+Validation ka target number nahi,
+scientific evidence hai.
