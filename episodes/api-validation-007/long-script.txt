@@ -1,0 +1,25 @@
+Title: API Process Validation: Is Three Batches a Fixed Rule?
+
+API manufacturing mein process validation ka naam aate hi ek common statement sunne ko milta hai: three consecutive batches. Lekin kya har API process ke liye exactly three batches mandatory hain? Short answer: aisa universal fixed rule nahi hai.
+
+FDA ki current CGMP Questions and Answers page, updated last month, clearly explains that neither CGMP regulations nor FDA policy specifies a minimum number of batches for process validation. ICH Q7 bhi validation approach ko process knowledge, complexity aur evidence ke context mein dekhta hai. Three successful batches ko automatic magic number samajhna technically correct nahi.
+
+Toh process validation ka real objective kya hai? Scientific evidence establish karna ki defined process, approved operating ranges aur controls ke under consistently material produce karta hai jo predetermined quality requirements meet kare.
+
+Sabse pehle process understanding. Raw material attributes, critical process parameters, critical quality attributes, equipment capability, scale-up knowledge aur impurity profile ko samajhna zaroori hai. Har parameter critical nahi hota. Criticality scientific rationale aur risk assessment se establish hoti hai.
+
+Second, development and scale-up data. Lab, pilot aur commercial scale ke data ko compare karke mixing, heat transfer, mass transfer, reaction control aur hold-time effects evaluate kiye ja sakte hain. Differences ko explain karna zaroori hai; sirf batch count complete karna enough nahi.
+
+Third, validation protocol. Protocol mein objective, scope, equipment, materials, sampling plan, tests, acceptance criteria, responsibilities aur deviation handling defined hone chahiye. Acceptance criteria process and product knowledge se justified hone chahiye, convenient numbers se nahi.
+
+Fourth, execution and data review. Batch records, in-process results, alarms, deviations, laboratory results aur equipment status ko collectively review kiya jata hai. Agar unexpected trend ya failure dikhe, toh usko ignore karke batch count complete karna validation ka purpose defeat karta hai.
+
+Fifth, lifecycle monitoring. Validation one-time event nahi. Continued process verification, trend review, deviations, complaints, change control aur periodic product quality review se process state of control monitor hoti hai. Raw material supplier change, equipment modification, scale change ya process parameter change ka impact assess karna chahiye.
+
+ICH Q7 section 12.5 ke context mein three consecutive successful production batches ek guide ke roop mein mention hue hain, lekin complexity aur magnitude of change ke hisaab se additional runs warranted ho sakte hain. FDA ki updated Q&A specifically warns against reducing validation to a simplistic formula of three full-scale batches.
+
+Ek aur important difference: process validation aur cleaning validation same cheez nahi. Process validation manufacturing process consistency ko demonstrate karti hai. Cleaning validation equipment cleaning procedure ki effectiveness ko demonstrate karti hai, including justified residue limits and suitable analytical methods.
+
+Toh final takeaway: validation ka target number complete karna nahi, process ko scientifically samajhna aur control demonstrate karna hai. Batch count protocol mein justified hona chahiye, applicable regulations aur approved quality system ke according.
+
+Educational content ke liye channel subscribe kijiye. Actual validation decisions hamesha site quality unit, approved protocol, process knowledge aur applicable regulatory requirements ke through liye jane chahiye.
