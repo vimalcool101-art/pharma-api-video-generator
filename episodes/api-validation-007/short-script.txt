@@ -1,0 +1,1 @@
+Kya API process validation ke liye exactly 3 batches mandatory hain? Not always! FDA ki updated CGMP Q&A ke mutabik koi universal minimum batch count specified nahi hai. Three batches ek common guide ho sakte hain, but process complexity, risk, development data aur reproducibility matter karte hain. Validation ka goal number nahi — consistent quality ka scientific evidence hai!
