@@ -1,0 +1,23 @@
+Title: Recovered Solvents in API Manufacturing — Reuse Without Compromising Quality
+
+API plant mein solvent recovery sirf cost saving ka project nahi hai. Ye quality, impurity control, process consistency aur environmental performance se juda hua operation hai.
+
+Distillation ke through used solvent ko recover kiya ja sakta hai, lekin recovered solvent ko automatically fresh solvent ke equivalent assume nahi kar sakte. Feed composition, process history, water content, volatile and non-volatile impurities, degradation products aur cross-contamination risks evaluate karne padte hain.
+
+ICH Q7 section 14.40 to 14.43 recovered materials aur solvents ke reuse ko allow karta hai, provided approved procedures exist, recovery controlled and monitored ho, recovered solvent intended use ke liye suitable standards meet kare, aur use adequately documented ho. Fresh aur recovered solvent blend karna bhi tabhi appropriate hai jab adequate testing suitability demonstrate kare.
+
+Sabse pehle source segregation. Different process streams ko blindly combine karna risk create kar sakta hai. Solvent identity, originating process, batch or campaign traceability aur recovery status clearly identify hona chahiye. Unknown ya mixed stream ko approved evaluation ke bina reuse nahi karna chahiye.
+
+Ab distillation system ko samjhiye. Feed tank, pre-treatment where justified, distillation vessel or column, condenser, receiver, vacuum system if applicable, vents, instrumentation aur sampling points ek integrated system hain. Material compatibility, pressure and temperature protection, earthing and bonding where relevant, ventilation, hazardous-area suitability aur safe discharge design ko site engineering and process safety review mein assess kiya jata hai. Is video ko operating instruction na samjhein; actual setpoints and safeguards approved design documents aur SOP se hi aate hain.
+
+Recovery ke baad quality testing ka scope intended use aur impurity risk par depend karta hai. Identity alone har case mein enough nahi hoti. Water content, assay or composition, residue, acidity or alkalinity, relevant process impurities aur potentially hazardous contaminants ko risk-based basis par consider kiya ja sakta hai. Analytical method suitable, qualified and capable of detecting relevant impurities honi chahiye.
+
+Ek important point: recovered solvent ki specification original fresh solvent specification jaisi hi honi zaroori nahi har situation mein. Lekin specification scientifically justified honi chahiye aur difficult-to-remove impurities ke enrichment ya naye impurities introduce hone ka risk evaluate karna chahiye. Cefic APIC ICH Q7 How-To-Do Version 17 discusses this practical interpretation, including the need to justify testing based on intended reuse and impurity profile.
+
+QA status control bhi critical hai. Recovered solvent ko identified status, batch traceability, test results, approval and storage controls ke saath manage karna chahiye. Unapproved material ko approved solvent inventory ke saath mix nahi karna chahiye. Deviations, out-of-specification results, unexpected distillation behaviour aur equipment cleaning or maintenance issues investigate hone chahiye.
+
+Fire and explosion safety ko ignore nahi kar sakte. Many common organic solvents are flammable. Closed transfer, suitable electrical equipment, ventilation, ignition-source control, static electricity precautions, bonding and grounding where required, and emergency systems must be determined by the site's hazardous-area and process safety assessments. Never improvise a solvent recovery setup.
+
+Finally, solvent recovery ka success sirf recovered litres se measure nahi hota. Success means intended-use suitability, controlled impurities, reproducible performance, complete traceability, safe operation and documented QA approval.
+
+Remember: recovered solvent can be valuable, but reuse must be earned by evidence. Follow approved site procedures and quality-system controls. For more practical API manufacturing, GMP and engineering explainers, subscribe to the channel.
