@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:08,000
+Recovered solvent ko reuse karna sirf cost saving nahi hai.
+
+2
+00:00:08,000 --> 00:00:16,000
+Quality, impurities aur process safety bhi equally important hain.
+
+3
+00:00:16,000 --> 00:00:25,000
+ICH Q7 controlled recovery, testing aur documentation require karta hai.
+
+4
+00:00:25,000 --> 00:00:34,000
+Intended use ke liye suitability evidence se establish honi chahiye.
+
+5
+00:00:34,000 --> 00:00:43,000
+Source segregation aur batch traceability maintain karein.
+
+6
+00:00:43,000 --> 00:00:52,000
+Distillation system ko approved engineering design ke mutabik operate karein.
+
+7
+00:00:52,000 --> 00:01:01,000
+Identity alone har case mein sufficient nahi hoti.
+
+8
+00:01:01,000 --> 00:01:10,000
+Water aur relevant impurities ka risk evaluate karein.
+
+9
+00:01:10,000 --> 00:01:19,000
+QC methods intended reuse aur impurity profile ke suitable hone chahiye.
+
+10
+00:01:19,000 --> 00:01:28,000
+Recovered solvent ki specification scientifically justified honi chahiye.
+
+11
+00:01:28,000 --> 00:01:37,000
+QA approval aur material status clearly documented hone chahiye.
+
+12
+00:01:37,000 --> 00:01:46,000
+Flammable solvent handling mein process safety controls essential hain.
+
+13
+00:01:46,000 --> 00:01:55,000
+Closed transfer, ventilation aur ignition control assess karein.
+
+14
+00:01:55,000 --> 00:02:04,000
+Recovery ka success sirf recovered litres se measure nahi hota.
+
+15
+00:02:04,000 --> 00:02:13,000
+Quality, traceability, safety aur reproducibility matter karte hain.
