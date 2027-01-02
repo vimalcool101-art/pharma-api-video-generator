@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,000
+Recovered solvent ko directly reuse kar sakte hain?
+
+2
+00:00:05,000 --> 00:00:10,000
+No! Suitability prove karni hoti hai.
+
+3
+00:00:10,000 --> 00:00:17,000
+ICH Q7 controlled recovery aur monitoring require karta hai.
+
+4
+00:00:17,000 --> 00:00:24,000
+Identity, water aur relevant impurities assess karein.
+
+5
+00:00:24,000 --> 00:00:32,000
+Traceability, QC evidence aur QA approval zaroori hain.
